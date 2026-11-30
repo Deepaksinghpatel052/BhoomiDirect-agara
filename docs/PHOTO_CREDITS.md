@@ -85,3 +85,18 @@ Before going live, replace them with the company's own property photos.
 | hero-01.jpg | [Landscape - Chitrakoot - Uttar Pradesh - 2014-07-04 5708.JPG](https://commons.wikimedia.org/wiki/File:Landscape_-_Chitrakoot_-_Uttar_Pradesh_-_2014-07-04_5708.JPG) | Biswarup Ganguly | CC BY 3.0 |
 | hero-02.jpg | [A Farm of Wheats in India. jpg.jpg](https://commons.wikimedia.org/wiki/File:A_Farm_of_Wheats_in_India._jpg.jpg) | J ansari | CC BY-SA 4.0 |
 | hero-03.jpg | [Landscape - Chitrakoot - Uttar Pradesh - 2014-07-04 5707.JPG](https://commons.wikimedia.org/wiki/File:Landscape_-_Chitrakoot_-_Uttar_Pradesh_-_2014-07-04_5707.JPG) | Biswarup Ganguly | CC BY 3.0 |
+| shop-01.jpg | [Agra market (4188507193).jpg](https://commons.wikimedia.org/wiki/File:Agra_market_(4188507193).jpg) | Justin Morgan from Richmond, Virginia, USA | CC BY-SA 2.0 |
+| shop-02.jpg | [Jahangirganj Market view.jpg](https://commons.wikimedia.org/wiki/File:Jahangirganj_Market_view.jpg) | In.sandeepgupta | CC BY-SA 4.0 |
+| shop-03.jpg | [Care For Super Market.jpg](https://commons.wikimedia.org/wiki/File:Care_For_Super_Market.jpg) | Mohd Adnan | Public domain |
+| office-01.jpg | [Bagmane Tech Park Bangalore India.jpg](https://commons.wikimedia.org/wiki/File:Bagmane_Tech_Park_Bangalore_India.jpg) | Ajith Kumar from Bangalore, India | CC BY 2.0 |
+| office-02.jpg | [IT Park.JPG](https://commons.wikimedia.org/wiki/File:IT_Park.JPG) | Wiknowme | CC BY-SA 3.0 |
+| office-03.jpg | [Indore IT Crystal Park.jpg](https://commons.wikimedia.org/wiki/File:Indore_IT_Crystal_Park.jpg) | Er Vijay Raghuwanshi | CC BY-SA 4.0 |
+| office-04.jpg | [India Land Tech Park,Ambattur.JPG](https://commons.wikimedia.org/wiki/File:India_Land_Tech_Park,Ambattur.JPG) | KARTY JazZ | CC BY-SA 4.0 |
+| showroom-01.jpg | [Ma Kali Honda Showroom - Andul Road - Argori - Howrah 20170610103416.jpg](https://commons.wikimedia.org/wiki/File:Ma_Kali_Honda_Showroom_-_Andul_Road_-_Argori_-_Howrah_20170610103416.jpg) | Biswarup Ganguly | CC BY 3.0 |
+| showroom-02.jpg | [Morris Garages showroom, Bengaluru (2026) 01.jpg](https://commons.wikimedia.org/wiki/File:Morris_Garages_showroom,_Bengaluru_(2026)_01.jpg) | Gpkp | CC BY-SA 4.0 |
+| showroom-03.jpg | [Anindita Function Hall And Ma Kali Honda Showroom - Andul Road - Argori - Howrah 20170610103303.jpg](https://commons.wikimedia.org/wiki/File:Anindita_Function_Hall_And_Ma_Kali_Honda_Showroom_-_Andul_Road_-_Argori_-_Howrah_20170610103303.jpg) | Biswarup Ganguly | CC BY 3.0 |
+| showroom-04.jpg | [A furniture showroom under construction at Kollam Bypass area, Feb 2020.jpg](https://commons.wikimedia.org/wiki/File:A_furniture_showroom_under_construction_at_Kollam_Bypass_area,_Feb_2020.jpg) | Arunvrparavur | CC BY-SA 4.0 |
+| warehouse-01.jpg | [Blinkit warehouse in Hyderabad Hitech City.jpg](https://commons.wikimedia.org/wiki/File:Blinkit_warehouse_in_Hyderabad_Hitech_City.jpg) | Syced | CC0 |
+| warehouse-02.jpg | [Cold storage.jpg](https://commons.wikimedia.org/wiki/File:Cold_storage.jpg) | Adbh266 | CC BY-SA 4.0 |
+| building-01.jpg | [Lulu International mall in Kochi, Kerala 01.jpg](https://commons.wikimedia.org/wiki/File:Lulu_International_mall_in_Kochi,_Kerala_01.jpg) | Pinakpani | CC BY 4.0 |
+| building-02.jpg | [Lulu International mall in Kochi, Kerala 03.jpg](https://commons.wikimedia.org/wiki/File:Lulu_International_mall_in_Kochi,_Kerala_03.jpg) | Pinakpani | CC BY 4.0 |

@@ -34,7 +34,7 @@ class Post(models.Model):
     excerpt = models.TextField(max_length=400)
     content = models.TextField(help_text="HTML allowed (h2, h3, p, ul, ol, table)")
     cover_image = models.ImageField(upload_to="blog/", blank=True)
-    author_name = models.CharField(max_length=80, default="BhoomiDirect Legal Desk")
+    author_name = models.CharField(max_length=80, default="Nagi Realty Legal Desk")
     meta_title = models.CharField(max_length=160, blank=True)
     meta_description = models.CharField(max_length=300, blank=True)
     is_published = models.BooleanField(default=True)

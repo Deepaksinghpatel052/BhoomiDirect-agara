@@ -9,11 +9,11 @@
     </span>
   </div>
 </div>
-<nav class="navbar navbar-expand-xl site-nav sticky-top py-2" aria-label="Main navigation">
+<nav class="navbar navbar-expand-xxl site-nav sticky-top py-2" aria-label="Main navigation">
   <div class="container">
     <a class="brand" href="{% url 'core:home' %}">
       <img src="{% static 'img/logo.svg' %}" class="brand-mark" alt="{{ SITE_NAME }} logo" width="40" height="40">
-      <span><span class="brand-name">Bhoomi<span>Direct</span></span><span class="brand-sub">Agra</span></span>
+      <span><span class="brand-name">Nagi <span>Realty</span></span><span class="brand-sub">Agra</span></span>
     </a>
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -23,6 +23,7 @@
       <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
         <li class="nav-item"><a class="nav-link {% if p == '/price-estimator/' %}active{% endif %}" href="{% url 'locations:estimator' %}">Price Estimate</a></li>
         <li class="nav-item"><a class="nav-link {% if '/buy-property' in p %}active{% endif %}" href="{% url 'listings:list' %}">Buy Property</a></li>
+        <li class="nav-item"><a class="nav-link {% if '/commercial-property' in p %}active{% endif %}" href="{% url 'listings:commercial_list' %}">Commercial</a></li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle {% if '/sell-land-in-agra' in p %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Areas</a>
           <ul class="dropdown-menu shadow border-0">
@@ -35,7 +36,7 @@
         <li class="nav-item"><a class="nav-link {% if '/blog/' in p %}active{% endif %}" href="{% url 'blog:list' %}">Guides</a></li>
         <li class="nav-item"><a class="nav-link {% if p == '/contact/' %}active{% endif %}" href="{% url 'core:contact' %}">Contact</a></li>
       </ul>
-      <div class="d-flex flex-wrap flex-xl-nowrap align-items-center gap-2 nav-actions">
+      <div class="d-flex flex-wrap flex-xxl-nowrap align-items-center gap-2 nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" data-lang="en" class="active">EN</button>
           <button type="button" data-lang="hi" class="hi">हिं</button>

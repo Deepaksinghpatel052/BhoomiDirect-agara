@@ -6,7 +6,7 @@ from django.views.decorators.http import require_GET
 from core.seo import crumbs, faq_schema
 from core.templatetags.site_tags import inr, inr_short
 from listings.models import Listing
-from submissions.constants import AGRICULTURAL_TYPES, CircleCategory, PropertyType
+from submissions.constants import AGRICULTURAL_TYPES, COMMERCIAL_TYPES, CircleCategory, PropertyType
 from submissions.forms import QuickLeadForm
 
 from .forms import EstimatorForm
@@ -53,7 +53,7 @@ TYPE_LANDINGS = {
         "h1": "Sell Your Plot in Agra Directly",
         "hero_image": "img/photos/plot-01.jpg",
         "title": "Sell Plot in Agra | Get Fair Price in 7 Days, No Broker",
-        "description": "Sell residential plots in Agra colonies like Kamla Nagar, Shastripuram, Sikandra and Fatehabad Road directly to BhoomiDirect. Free valuation, fast payment.",
+        "description": "Sell residential plots in Agra colonies like Kamla Nagar, Shastripuram, Sikandra and Fatehabad Road directly to Nagi Realty. Free valuation, fast payment.",
         "types": [PropertyType.RESIDENTIAL_PLOT, PropertyType.OLD_CONSTRUCTION],
         "category": CircleCategory.RESIDENTIAL,
         "intro": "Own a residential plot in an Agra colony, ADA layout or a plot with an old house on it? We buy plots directly, verify papers with our own legal team, and pay at registry. No brokerage, no endless buyer visits.",
@@ -94,7 +94,7 @@ TYPE_LANDINGS = {
         "hero_image": "img/photos/road-06.jpg",
         "title": "Sell Commercial Land in Agra | Highway & Industrial Plot Buyers",
         "description": "Sell commercial plots, highway-facing land and industrial land in Agra on Gwalior Road, Fatehabad Road, Sikandra and Runkata directly to us.",
-        "types": [PropertyType.COMMERCIAL_PLOT, PropertyType.INDUSTRIAL_LAND],
+        "types": list(COMMERCIAL_TYPES),
         "category": CircleCategory.COMMERCIAL,
         "intro": "Highway frontage, market-facing plots and industrial land get special attention from our evaluation team. We buy for long-term resale to businesses and developers in our network.",
         "points": [

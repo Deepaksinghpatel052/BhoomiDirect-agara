@@ -129,7 +129,7 @@ LOCALITY_TEXT = {
 
 TESTIMONIALS = [
     ("Ramesh Chand Sharma", "Etmadpur", "4 bigha agricultural land",
-     "Brokers kept bringing buyers for a year and nobody paid. BhoomiDirect visited my khet within 3 days, gave a written offer and the registry was done in 3 weeks with full RTGS payment."),
+     "Brokers kept bringing buyers for a year and nobody paid. Nagi Realty visited my khet within 3 days, gave a written offer and the registry was done in 3 weeks with full RTGS payment."),
     ("Sunita Agarwal", "Kamla Nagar", "180 gaj plot with old house",
      "We are three sisters and the property was joint. Their legal team explained everything and handled the paperwork. Very respectful and transparent."),
     ("Mohd. Iqbal", "Sikandra", "250 gaj residential plot",
@@ -312,3 +312,74 @@ REASONS = [
 ]
 
 CROPS = ["Wheat", "Mustard", "Potato", "Bajra", "Paddy", "Vacant"]
+
+
+# Commercial listings shown on /commercial-property-in-agra/ (buy section).
+# (title, property_type, locality, price, area_value, unit, floors, road_ft, facing, featured, status, photo themes, description, features)
+COMMERCIAL_LISTINGS = [
+    (
+        "G+4 Commercial Building on Sanjay Place Link Road, Kamla Nagar",
+        "commercial_building", "Kamla Nagar", 68500000, 420, "sqyard", 5, 60, "East", True, "available",
+        ["office", "building", "showroom"],
+        "Fully built G+4 commercial building with RCC frame, ground-floor showroom frontage and four office floors. "
+        "Passenger lift, power backup and parking for 12 cars. Currently 70% leased with an average rent of "
+        "₹3.9 lakh per month, so it suits investors looking for steady rental income.",
+        "Ground + 4 floors, approx. 14,500 sq ft built-up\nLift, DG backup and fire NOC\n70% leased, ₹3.9 lakh/month rent\nFreehold, registry ready\n60 ft road frontage",
+    ),
+    (
+        "Ground-Floor Shop in Sadar Bazar Market",
+        "shop", "Tajganj", 9500000, 240, "sqft", 1, 30, "North", True, "available",
+        ["shop", "commercial", "shop"],
+        "Running-market ground-floor shop with 14 ft frontage in one of Agra's busiest retail streets. Ideal for "
+        "garments, footwear or handicrafts. Heavy tourist and local footfall all year.",
+        "14 ft frontage, 240 sq ft carpet\nShutter + glass front\nAttached loft storage\nNagar Nigam property tax paid",
+    ),
+    (
+        "Office Space, 3rd Floor, Fatehabad Road Business Centre",
+        "office", "Fatehabad Road", 7800000, 1350, "sqft", 1, 80, "West", True, "available",
+        ["office", "office", "building"],
+        "Ready-to-move furnished office on the third floor of a modern business centre on Fatehabad Road. 18 "
+        "workstations, 2 cabins, conference room and pantry. Two reserved car parks included.",
+        "1,350 sq ft super area, furnished\n18 workstations + 2 cabins\nCentral AC, lift, 24x7 security\n2 covered car parks",
+    ),
+    (
+        "Highway Showroom with Mezzanine on Gwalior Road (NH-44)",
+        "showroom", "Gwalior Road", 21000000, 3200, "sqft", 2, 100, "East", False, "available",
+        ["showroom", "showroom", "road"],
+        "Double-height showroom with 45 ft glass frontage directly on NH-44. Suitable for automobile, furniture "
+        "or electronics brands. Large front parking apron and service access at the rear.",
+        "3,200 sq ft ground + mezzanine\n45 ft glass frontage on NH-44\nFront parking for 20 vehicles\n3-phase 40 kW connection",
+    ),
+    (
+        "Warehouse / Godown near Agra-Lucknow Expressway",
+        "warehouse", "Agra-Lucknow Expressway Belt", 32500000, 2, "bigha", 1, 40, "South", False, "available",
+        ["warehouse", "warehouse", "road"],
+        "PEB warehouse with 28 ft eave height and two loading docks, 4 km from the Agra-Lucknow Expressway toll. "
+        "Truck movement 24x7. Suits e-commerce, FMCG distribution or cold-chain conversion.",
+        "Approx. 22,000 sq ft covered shed\n28 ft eave height, 2 loading docks\nBoundary wall + guard room\nTruck-friendly 40 ft approach road",
+    ),
+    (
+        "Commercial Plot on Fatehabad Road, Hotel Corridor",
+        "commercial_plot", "Fatehabad Road", 48000000, 600, "sqyard", None, 100, "North", False, "available",
+        ["commercial", "plot", "road"],
+        "Corner commercial plot in Agra's hotel corridor, 2 km from the Taj East Gate. Approved for hotel, "
+        "banquet or retail use. Clear title chain for 30 years and mutation done.",
+        "600 sq yard corner plot\n100 ft main road frontage\nCommercial land use as per master plan\nNo encumbrance",
+    ),
+    (
+        "Shop in Sikandra Commercial Complex",
+        "shop", "Sikandra", 4200000, 180, "sqft", 1, 40, "East", False, "booked",
+        ["shop", "shop", "commercial"],
+        "Ground-floor shop in a busy commercial complex near Sikandra crossing, next to banks and a "
+        "supermarket. Currently rented to a pharmacy at ₹22,000 per month.",
+        "180 sq ft carpet, ground floor\nRented at ₹22,000/month\nCommon parking\nFreehold",
+    ),
+    (
+        "Multi-storey Shopping Complex near Shastripuram Crossing",
+        "commercial_building", "Shastripuram", 115000000, 900, "sqyard", 4, 80, "West", False, "available",
+        ["building", "building", "office"],
+        "Ground + 3 shopping complex with 32 shops and a terrace restaurant space. Escalator-ready design, "
+        "basement parking and separate electricity meters for each unit. Can be bought as a whole.",
+        "G+3 floors, 32 shop units\nBasement parking for 40 cars\nIndividual meters per shop\nCompletion certificate issued",
+    ),
+]

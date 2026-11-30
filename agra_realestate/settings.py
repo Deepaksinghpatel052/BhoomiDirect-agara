@@ -1,5 +1,5 @@
 """
-Django settings for agra_realestate (BhoomiDirect Agra demo).
+Django settings for agra_realestate (Nagi Realty Agra demo).
 
 Secrets and debug flags are read from environment variables so the same
 file works for local demo and a real deployment.
@@ -34,13 +34,13 @@ CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 # --------------------------------------------------------------------------
 # Brand / business settings (change the brand name here only)
 # --------------------------------------------------------------------------
-SITE_NAME = "BhoomiDirect Agra"
+SITE_NAME = "Nagi Realty Agra"
 SITE_TAGLINE = "Sell your land directly. Fair price. Fast payment. No brokers."
 SITE_DOMAIN = os.environ.get("SITE_DOMAIN", "http://127.0.0.1:8000")
 SITE_PHONE = "+91 98970 00000"
 SITE_PHONE_RAW = "919897000000"
 SITE_WHATSAPP = "919897000000"
-SITE_EMAIL = "hello@bhoomidirect-agra.demo"
+SITE_EMAIL = "hello@nagirealty-agra.demo"
 SITE_ADDRESS = "Demo Office, Fatehabad Road, Agra, Uttar Pradesh 282001"
 SITE_LAT = 27.1592
 SITE_LNG = 78.0436

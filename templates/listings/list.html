@@ -1,9 +1,18 @@
 {% extends "base.html" %}
 {% load static site_tags %}
-{% block page_header %}{% include "partials/page_header.html" with title="Buy Verified Plots & Land in Agra" subtitle="Every property is owned by us, legally verified and ready for registry. No brokerage." %}{% endblock %}
+{% block page_header %}{% include "partials/page_header.html" with title=section.heading subtitle=section.subtitle %}{% endblock %}
 {% block content %}
 <section class="section-sm">
   <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <ul class="nav nav-pills section-tabs" aria-label="Property section">
+        <li class="nav-item"><a class="nav-link {% if not is_commercial %}active{% endif %}" href="{% url 'listings:list' %}"><i class="bi bi-house-door"></i> Plots &amp; Land</a></li>
+        <li class="nav-item"><a class="nav-link {% if is_commercial %}active{% endif %}" href="{% url 'listings:commercial_list' %}"><i class="bi bi-buildings"></i> Commercial</a></li>
+      </ul>
+      {% if is_commercial %}
+      <a href="{% url 'submissions:sell' %}?type=commercial_building" class="btn btn-accent btn-sm"><i class="bi bi-building-up"></i> Sell your commercial property</a>
+      {% endif %}
+    </div>
     <div class="row g-4">
       <aside class="col-lg-3">
         <form method="get" id="filterForm" class="card-soft p-3 filter-bar" aria-label="Filter properties">
@@ -15,12 +24,12 @@
           </div>
           {% endfor %}
           <button type="submit" class="btn btn-primary w-100 mt-2 d-lg-none">Apply</button>
-          <a href="{% url 'listings:list' %}" class="btn btn-link btn-sm w-100 text-muted" id="resetFilters">Reset filters</a>
+          <a href="{% url section.list_url %}" class="btn btn-link btn-sm w-100 text-muted" id="resetFilters">Reset filters</a>
         </form>
       </aside>
       <div class="col-lg-9">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <p class="mb-0 text-muted"><strong id="resultCount">{{ total }}</strong> properties found</p>
+          <p class="mb-0 text-muted"><strong id="resultCount">{{ total }}</strong> {% if is_commercial %}commercial {% endif %}properties found</p>
           <div class="btn-group" role="group" aria-label="View mode">
             <button type="button" class="btn btn-sm btn-light border active" data-view="grid" aria-label="Grid view"><i class="bi bi-grid-3x3-gap"></i></button>
             <button type="button" class="btn btn-sm btn-light border" data-view="list" aria-label="List view"><i class="bi bi-list-ul"></i></button>

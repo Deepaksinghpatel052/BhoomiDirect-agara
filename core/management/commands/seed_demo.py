@@ -32,7 +32,7 @@ from acquisitions.models import (
 from acquisitions.views import create_listing_from_acquisition
 from blog.models import Category, Post
 from core.models import FAQ, ContactMessage, SiteSettings, Testimonial
-from listings.models import BuyerInquiry, Listing
+from listings.models import BuyerInquiry, Listing, ListingPhoto
 from locations.models import CircleRate, Locality, LocalityFAQ, Tehsil
 from locations.units import to_sq_meter
 from partners.models import ChannelPartner
@@ -53,7 +53,7 @@ STATUS_PLAN = (
 
 
 class Command(BaseCommand):
-    help = "Reset and load realistic demo data for BhoomiDirect Agra."
+    help = "Reset and load realistic demo data for Nagi Realty Agra."
 
     def add_arguments(self, parser):
         parser.add_argument("--seed", type=int, default=42, help="Random seed for repeatable data")
@@ -72,6 +72,7 @@ class Command(BaseCommand):
             self.create_content()
             self.create_submissions()
             self.create_inquiries()
+            self.create_commercial_listings()
         self.print_summary()
 
     # ------------------------------------------------------------------
@@ -92,19 +93,19 @@ class Command(BaseCommand):
     def create_users(self):
         R = User.Role
         self.admin = User.objects.create_superuser(
-            "admin", "admin@bhoomidirect.demo", "admin123", first_name="Anil", last_name="Mehra", role=R.ADMIN,
+            "admin", "admin@nagirealty.demo", "admin123", first_name="Anil", last_name="Mehra", role=R.ADMIN,
             phone="9897011111",
         )
         self.evaluator = User.objects.create_user(
-            "evaluator", "eval@bhoomidirect.demo", "demo123", first_name="Priyanka", last_name="Saxena",
+            "evaluator", "eval@nagirealty.demo", "demo123", first_name="Priyanka", last_name="Saxena",
             role=R.EVALUATOR, phone="9897022222",
         )
         self.agent = User.objects.create_user(
-            "agent", "agent@bhoomidirect.demo", "demo123", first_name="Ravi", last_name="Yadav",
+            "agent", "agent@nagirealty.demo", "demo123", first_name="Ravi", last_name="Yadav",
             role=R.FIELD_AGENT, phone="9897033333",
         )
         self.agent2 = User.objects.create_user(
-            "agent2", "agent2@bhoomidirect.demo", "demo123", first_name="Sunil", last_name="Kushwah",
+            "agent2", "agent2@nagirealty.demo", "demo123", first_name="Sunil", last_name="Kushwah",
             role=R.FIELD_AGENT, phone="9897044444",
         )
         self.owner = User.objects.create_user(
@@ -175,7 +176,7 @@ class Command(BaseCommand):
             p = Post(
                 title=post["title"], category=cats[post["category"]], excerpt=post["excerpt"],
                 content=post["content"].strip(), published_at=self.now - timedelta(days=6 + i * 9),
-                meta_title=f"{post['title']} | BhoomiDirect Agra",
+                meta_title=f"{post['title']} | Nagi Realty Agra",
                 meta_description=post["excerpt"][:155],
             )
             cover_theme = ["agri", "agri", "plot", "house", "farm", "road"][i % 6]
@@ -465,6 +466,41 @@ class Command(BaseCommand):
                 created_at=self.now - timedelta(days=r.randint(0, 20)),
             )
 
+    def create_commercial_listings(self):
+        """Ready-built commercial stock (shops, offices, showrooms, buildings) for the commercial section."""
+        r = self.rng
+        locs = {loc.name: loc for loc in self.localities}
+        statuses = [s for s, _ in BuyerInquiry.InquiryStatus.choices]
+        for i, row in enumerate(C.COMMERCIAL_LISTINGS):
+            (title, ptype, loc_name, price, area, unit, floors, road, facing, featured, status,
+             themes, description, features) = row
+            loc = locs.get(loc_name)
+            if loc is None or Listing.objects.filter(title=title).exists():
+                continue  # keeps `add_commercial_listings` safe to run more than once
+            listing = Listing.objects.create(
+                title=title, description=description, features=features, price=Decimal(price),
+                area_value=Decimal(area), area_unit=unit, property_type=ptype, locality=loc,
+                latitude=Decimal(str(loc.latitude)) + Decimal(str(round(r.uniform(-0.004, 0.004), 6))),
+                longitude=Decimal(str(loc.longitude)) + Decimal(str(round(r.uniform(-0.004, 0.004), 6))),
+                floors=floors, road_width_ft=road, facing=facing, is_featured=featured, status=status,
+                created_at=self.now - timedelta(days=r.randint(1, 25)),
+            )
+            chosen = []
+            for theme in themes:
+                photo = self.next_photo(theme)
+                if photo and photo not in chosen:
+                    chosen.append(photo)
+            for n, photo in enumerate(chosen):
+                ListingPhoto.objects.create(listing=listing, image=photo, alt_text=f"{title} photo {n + 1}", order=n)
+            for k in range(r.randint(1, 3)):
+                BuyerInquiry.objects.create(
+                    listing=listing, name=r.choice(C.BUYER_NAMES), phone=f"9{r.randint(100000000, 999999999)}",
+                    budget=(Decimal(price) * Decimal(str(r.uniform(0.85, 1.0))) / 10000).quantize(Decimal("1")) * 10000,
+                    message=r.choice(["What is the current rent?", "Please share floor plan.", "Want a site visit this week.",
+                                      "Is GST applicable?", "Interested for our showroom, please call."]),
+                    status=statuses[(i + k) % len(statuses)], created_at=self.now - timedelta(days=r.randint(0, 15)),
+                )
+
     # ------------------------------------------------------------------
     # Real photo library (static/img/photos, filled by `manage.py fetch_photos`)
     TYPE_THEMES = {
@@ -474,6 +510,11 @@ class Command(BaseCommand):
         PropertyType.FARMHOUSE_LAND: ["farm", "agri", "farm"],
         PropertyType.INDUSTRIAL_LAND: ["plot", "road", "road"],
         PropertyType.OLD_CONSTRUCTION: ["house", "house", "plot"],
+        PropertyType.SHOP: ["shop", "commercial", "shop"],
+        PropertyType.OFFICE: ["office", "office", "building"],
+        PropertyType.SHOWROOM: ["showroom", "showroom", "road"],
+        PropertyType.WAREHOUSE: ["warehouse", "warehouse", "road"],
+        PropertyType.COMMERCIAL_BUILDING: ["building", "office", "showroom"],
     }
 
     def load_photo_library(self):
