@@ -23,7 +23,10 @@ class Command(BaseCommand):
                           if isinstance(f, (models.CharField, models.TextField)) and not f.choices and f.concrete]
                 for field in fields:
                     for obj in model.objects.filter(**{f"{field}__contains": OLD}).only("pk", field):
-                        value = getattr(obj, field).replace(OLD, NEW)
+                        current = getattr(obj, field)
+                        value = current.replace(OLD, NEW)
+                        if value == current:  # SQLite LIKE is case-insensitive; skip non-matches
+                            continue
                         model.objects.filter(pk=obj.pk).update(**{field: value})
                         changed += 1
         self.stdout.write(self.style.SUCCESS(f"Updated {changed} stored text values."))
