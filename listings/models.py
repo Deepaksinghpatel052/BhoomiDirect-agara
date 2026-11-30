@@ -5,7 +5,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from locations.units import all_units, to_sq_meter, trim_number
-from submissions.constants import AreaUnit, PropertyType
+from submissions.constants import COMMERCIAL_TYPES, AreaUnit, PropertyType
 
 
 class Listing(models.Model):
@@ -31,6 +31,9 @@ class Listing(models.Model):
     features = models.TextField(blank=True, help_text="One feature per line")
     road_width_ft = models.PositiveIntegerField(null=True, blank=True)
     facing = models.CharField(max_length=20, blank=True)
+    floors = models.PositiveSmallIntegerField(
+        null=True, blank=True, help_text="Number of storeys (for shops, offices and commercial buildings)"
+    )
     status = models.CharField(max_length=10, choices=ListingStatus.choices, default=ListingStatus.AVAILABLE)
     is_featured = models.BooleanField(default=False)
     sold_price = models.DecimalField(max_digits=14, decimal_places=2, null=True, blank=True)
@@ -56,8 +59,18 @@ class Listing(models.Model):
             self.slug = slug
         super().save(*args, **kwargs)
 
+    @property
+    def is_commercial(self):
+        return self.property_type in COMMERCIAL_TYPES
+
     def get_absolute_url(self):
-        return reverse("listings:detail", args=[self.slug])
+        name = "listings:commercial_detail" if self.is_commercial else "listings:detail"
+        return reverse(name, args=[self.slug])
+
+    @property
+    def inquiry_url(self):
+        name = "listings:commercial_inquiry" if self.is_commercial else "listings:inquiry"
+        return reverse(name, args=[self.slug])
 
     @property
     def seo_title(self):

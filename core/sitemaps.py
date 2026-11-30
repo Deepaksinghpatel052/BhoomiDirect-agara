@@ -18,6 +18,7 @@ class StaticSitemap(Sitemap):
         "locations:sell_commercial": 0.9,
         "locations:area_index": 0.8,
         "listings:list": 0.8,
+        "listings:commercial_list": 0.8,
         "core:how_it_works": 0.7,
         "core:about": 0.6,
         "core:faq": 0.6,

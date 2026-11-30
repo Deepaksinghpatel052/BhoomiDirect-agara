@@ -3,7 +3,7 @@ from django import forms
 from accounts.models import indian_phone_validator
 from core.forms import BootstrapFormMixin
 from locations.models import Locality
-from submissions.constants import PropertyType
+from submissions.constants import COMMERCIAL_TYPES, PropertyType
 
 from .models import BuyerInquiry, Listing
 
@@ -37,8 +37,10 @@ class ListingFilterForm(forms.Form):
     area = forms.ChoiceField(choices=AREA_CHOICES, required=False)
     sort = forms.ChoiceField(choices=SORT_CHOICES, required=False)
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, commercial=False, **kwargs):
         super().__init__(*args, **kwargs)
+        types = [(v, l) for v, l in PropertyType.choices if (v in COMMERCIAL_TYPES) == commercial]
+        self.fields["property_type"].choices = [("", "All types")] + types
         for field in self.fields.values():
             field.widget.attrs["class"] = "form-select"
 
@@ -92,7 +94,7 @@ class InquiryForm(BootstrapFormMixin, forms.ModelForm):
 class ListingEditForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = Listing
-        fields = ("title", "description", "price", "features", "status", "is_featured", "meta_title", "meta_description")
+        fields = ("title", "description", "price", "floors", "features", "status", "is_featured", "meta_title", "meta_description")
         widgets = {"description": forms.Textarea(attrs={"rows": 4}), "features": forms.Textarea(attrs={"rows": 4})}
 
     def __init__(self, *args, **kwargs):

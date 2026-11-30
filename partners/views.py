@@ -30,7 +30,7 @@ def join(request):
             "form": form,
             "breadcrumbs": crumbs(("Channel Partners", None)),
             "page_title": "Become a Channel Partner | Property Brokers in Agra",
-            "meta_description": "Join the BhoomiDirect Agra channel partner network. Refer land owners and buyers, earn transparent commission.",
+            "meta_description": "Join the Nagi Realty Agra channel partner network. Refer land owners and buyers, earn transparent commission.",
         },
     )
 

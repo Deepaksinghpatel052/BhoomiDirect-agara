@@ -481,7 +481,7 @@ def create_listing_from_acquisition(acquisition, markup=1.25):
             f"{s.locality.name if s.locality else 'Agra'}"
             f"{', ' + s.village_colony if s.village_colony else ''}. "
             f"{'Facing ' + s.get_facing_display() + '. ' if s.facing else ''}"
-            "Owned by BhoomiDirect Agra with complete documentation, ready for immediate registry."
+            "Owned by Nagi Realty Agra with complete documentation, ready for immediate registry."
         ),
         price=round(acquisition.total_cost * Decimal(str(markup)), -4),
         area_value=s.area_value or 0,

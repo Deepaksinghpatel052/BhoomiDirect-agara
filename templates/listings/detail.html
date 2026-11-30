@@ -31,6 +31,7 @@
           <tr><th>Area in other units</th><td>{{ u.sqft|indian_number }} sq ft · {{ u.sqyard|indian_number }} gaj · {{ u.bigha }} bigha · {{ u.acre }} acre</td></tr>
           {% endwith %}
           {% if listing.price_per_sqyard %}<tr><th>Price per gaj</th><td>{{ listing.price_per_sqyard|inr }}</td></tr>{% endif %}
+          {% if listing.floors %}<tr><th>Floors</th><td>{% if listing.floors == 1 %}Single floor{% else %}{{ listing.floors }} storeys (G+{{ listing.floors|add:"-1" }}){% endif %}</td></tr>{% endif %}
           {% if listing.road_width_ft %}<tr><th>Road width</th><td>{{ listing.road_width_ft }} ft</td></tr>{% endif %}
           {% if listing.facing %}<tr><th>Facing</th><td>{{ listing.facing }}</td></tr>{% endif %}
           <tr><th>Locality type</th><td>{{ listing.locality.get_locality_type_display }}</td></tr>
@@ -59,13 +60,13 @@
           </div>
           {% if listing.status != 'sold' %}
           <h2 class="h6">Send an inquiry</h2>
-          <form method="post" action="{% url 'listings:inquiry' listing.slug %}" id="inquiryForm" novalidate>
+          <form method="post" action="{{ listing.inquiry_url }}" id="inquiryForm" novalidate>
             {% csrf_token %}
             {% for field in form %}{% include "partials/form_field.html" with field=field %}{% endfor %}
             <button class="btn btn-accent w-100">Request call back</button>
           </form>
           {% else %}
-          <div class="alert alert-secondary mb-0">This property is sold. <a href="{% url 'listings:list' %}">See available properties</a>.</div>
+          <div class="alert alert-secondary mb-0">This property is sold. <a href="{% url section.list_url %}">See available properties</a>.</div>
           {% endif %}
         </div>
       </aside>

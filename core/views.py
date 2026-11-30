@@ -24,6 +24,11 @@ PROPERTY_TYPE_INFO = {
     PropertyType.FARMHOUSE_LAND: ("Land suitable for farmhouses near expressways.", "locations:sell_agricultural"),
     PropertyType.INDUSTRIAL_LAND: ("Land near industrial areas and logistics routes.", "locations:sell_commercial"),
     PropertyType.OLD_CONSTRUCTION: ("Old house or structure? We buy it as a plot.", "locations:sell_plot"),
+    PropertyType.SHOP: ("Market shops and complex units.", "locations:sell_commercial"),
+    PropertyType.OFFICE: ("Office floors and business-centre units.", "locations:sell_commercial"),
+    PropertyType.SHOWROOM: ("Main-road showrooms with frontage.", "locations:sell_commercial"),
+    PropertyType.WAREHOUSE: ("Godowns and warehouses on logistics routes.", "locations:sell_commercial"),
+    PropertyType.COMMERCIAL_BUILDING: ("Complete multi-storey commercial buildings.", "locations:sell_commercial"),
 }
 
 
@@ -88,15 +93,15 @@ def static_page(template, title, description, crumb_title=None):
 about = static_page(
     "core/about.html",
     "About Us",
-    "BhoomiDirect Agra buys plots, agricultural land and farmhouse land directly from owners in Agra.",
+    "Nagi Realty Agra buys plots, agricultural land and farmhouse land directly from owners in Agra.",
 )
 how_it_works = static_page(
     "core/how_it_works.html",
     "How It Works",
     "Five simple steps to sell your land in Agra: submit, free evaluation, site visit, fair offer, registry & payment.",
 )
-privacy = static_page("core/privacy.html", "Privacy Policy", "How BhoomiDirect Agra handles your personal data.")
-terms = static_page("core/terms.html", "Terms of Use", "Terms of using the BhoomiDirect Agra website.")
+privacy = static_page("core/privacy.html", "Privacy Policy", "How Nagi Realty Agra handles your personal data.")
+terms = static_page("core/terms.html", "Terms of Use", "Terms of using the Nagi Realty Agra website.")
 
 
 def faq(request):

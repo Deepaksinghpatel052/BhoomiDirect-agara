@@ -9,9 +9,25 @@ class PropertyType(models.TextChoices):
     FARMHOUSE_LAND = "farmhouse_land", "Farmhouse Land"
     INDUSTRIAL_LAND = "industrial_land", "Industrial Land"
     OLD_CONSTRUCTION = "old_construction", "Plot with Old Construction"
+    SHOP = "shop", "Shop"
+    OFFICE = "office", "Office Space"
+    SHOWROOM = "showroom", "Showroom"
+    WAREHOUSE = "warehouse", "Warehouse / Godown"
+    COMMERCIAL_BUILDING = "commercial_building", "Multi-storey Commercial Building"
 
 
 AGRICULTURAL_TYPES = (PropertyType.AGRICULTURAL_LAND, PropertyType.FARMHOUSE_LAND)
+
+# Everything shown on the separate "Commercial property" section of the site.
+COMMERCIAL_TYPES = (
+    PropertyType.COMMERCIAL_PLOT,
+    PropertyType.INDUSTRIAL_LAND,
+    PropertyType.SHOP,
+    PropertyType.OFFICE,
+    PropertyType.SHOWROOM,
+    PropertyType.WAREHOUSE,
+    PropertyType.COMMERCIAL_BUILDING,
+)
 
 PROPERTY_TYPE_ICONS = {
     PropertyType.RESIDENTIAL_PLOT: "bi-house-door",
@@ -20,6 +36,11 @@ PROPERTY_TYPE_ICONS = {
     PropertyType.FARMHOUSE_LAND: "bi-tree",
     PropertyType.INDUSTRIAL_LAND: "bi-buildings",
     PropertyType.OLD_CONSTRUCTION: "bi-house-gear",
+    PropertyType.SHOP: "bi-shop-window",
+    PropertyType.OFFICE: "bi-briefcase",
+    PropertyType.SHOWROOM: "bi-shop",
+    PropertyType.WAREHOUSE: "bi-box-seam",
+    PropertyType.COMMERCIAL_BUILDING: "bi-building",
 }
 
 
@@ -37,6 +58,11 @@ PROPERTY_TO_CIRCLE = {
     PropertyType.AGRICULTURAL_LAND: CircleCategory.AGRICULTURAL,
     PropertyType.FARMHOUSE_LAND: CircleCategory.AGRICULTURAL,
     PropertyType.INDUSTRIAL_LAND: CircleCategory.INDUSTRIAL,
+    PropertyType.SHOP: CircleCategory.COMMERCIAL,
+    PropertyType.OFFICE: CircleCategory.COMMERCIAL,
+    PropertyType.SHOWROOM: CircleCategory.COMMERCIAL,
+    PropertyType.WAREHOUSE: CircleCategory.INDUSTRIAL,
+    PropertyType.COMMERCIAL_BUILDING: CircleCategory.COMMERCIAL,
 }
 
 

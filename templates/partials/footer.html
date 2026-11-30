@@ -5,7 +5,7 @@
       <div class="col-lg-4">
         <a class="brand mb-3" href="{% url 'core:home' %}">
           <img src="{% static 'img/logo.svg' %}" class="brand-mark" alt="" width="40" height="40" loading="lazy">
-          <span class="brand-name">Bhoomi<span>Direct</span> Agra</span>
+          <span class="brand-name">Nagi <span>Realty</span> Agra</span>
         </a>
         <p class="mt-3">{{ SITE_TAGLINE }}</p>
         <p class="small mb-1"><i class="bi bi-geo-alt"></i> {{ SITE_ADDRESS }}</p>
@@ -35,6 +35,7 @@
           <li><a href="{% url 'core:about' %}">About us</a></li>
           <li><a href="{% url 'core:how_it_works' %}">How it works</a></li>
           <li><a href="{% url 'listings:list' %}">Buy property</a></li>
+          <li><a href="{% url 'listings:commercial_list' %}">Commercial property</a></li>
           <li><a href="{% url 'partners:join' %}">Channel partners</a></li>
           <li><a href="{% url 'blog:list' %}">Guides &amp; blog</a></li>
           <li><a href="{% url 'core:faq' %}">FAQ</a></li>

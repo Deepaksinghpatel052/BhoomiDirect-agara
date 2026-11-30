@@ -20,6 +20,7 @@ from .constants import (
     OWNER_STATUS_HELP,
     PIPELINE_ORDER,
     PROPERTY_TYPE_ICONS,
+    PropertyType,
     Status,
 )
 from .forms import (
@@ -136,6 +137,11 @@ def quick_lead(request):
 # Multi-step sell form
 # --------------------------------------------------------------------------
 def sell_start(request):
+    ptype = request.GET.get("type")
+    if ptype in PropertyType.values:
+        wizard = request.session.get(WIZARD_KEY, {})
+        wizard.setdefault("prefill_2", {})["property_type"] = ptype
+        request.session[WIZARD_KEY] = wizard
     return redirect("submissions:sell_step", step=1)
 
 

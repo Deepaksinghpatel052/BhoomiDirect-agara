@@ -1,4 +1,4 @@
-/* BhoomiDirect Agra - global site behaviour (jQuery) */
+/* Nagi Realty Agra - global site behaviour (jQuery) */
 (function ($) {
   "use strict";
 
